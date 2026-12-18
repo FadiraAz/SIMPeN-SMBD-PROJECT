@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+.env.local
+*.log
+.DS_Store
+.vs/
+.vscode/*
+!.vscode/extensions.json
+.idea
+database/04-rollback-perbaikan.sql
+database/06-rollback-verifikasi-nota.sql
+database/07-rollback-jalur-pengadaan.sql
+database/08-rollback-pengadaan.sql
