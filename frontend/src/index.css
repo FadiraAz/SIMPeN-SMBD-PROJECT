@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+/*
+ * Tema ungu (redesain mockup): satu ungu tua untuk menu samping & tombol, ungu muda
+ * untuk latar halaman, kepala tabel, chip, dan kotak catatan.
+ */
+@theme {
+  --color-primary: #4a0d9c;
+  --color-primary-hover: #3c0882;
+  --color-primary-dark: #2d0068;
+  --color-primary-light: #7a3fe0;
+  --color-primary-soft: #f1e7fd;
+  --color-primary-softer: #f8f3fe;
+  --color-accent: #c9a6ff;
+  --color-sidebar: #2b0660;
+  --color-sidebar-text: #e6d9f7;
+  --color-page: #f7f2fc;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f3eafc;
+  --color-text: #1c0d33;
+  --color-text-muted: #6b6181;
+  --color-border: #e9e0f3;
+  --color-line: #f0e9f6;
+  --color-input: #d9cde7;
+  --color-success: #2f7d55;
+  --color-success-bg: #e5f5eb;
+  --color-danger: #c0392b;
+  --color-danger-bg: #fdeeec;
+  --color-warning: #8a5a12;
+  --color-warning-bg: #fbf0d9;
+
+  --font-sans: "Lato", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Lato", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-control: 0.625rem;
+  --radius-card: 1rem;
+  --radius-dialog: 1.25rem;
+
+  --shadow-card: 0 1px 2px rgb(45 0 104 / 0.04), 0 8px 24px rgb(45 0 104 / 0.05);
+  --shadow-button: 0 6px 16px rgb(74 13 156 / 0.28);
+  --shadow-dialog: 0 24px 60px rgb(30 0 80 / 0.3);
+}
+
+/* Gradien yang dipakai berulang (menu samping, tombol utama, banner, kotak catatan). */
+@utility bg-sidebar-gradient {
+  background-image: linear-gradient(180deg, #2a0a58 0%, #2d0366 45%, #3a0782 100%);
+}
+
+@utility bg-brand-gradient {
+  background-image: linear-gradient(120deg, #3a017f 0%, #4f11a4 55%, #7127d4 100%);
+}
+
+@utility bg-button-gradient {
+  background-image: linear-gradient(180deg, #5512b2 0%, #3f0690 100%);
+}
+
+@utility bg-login-gradient {
+  background-image:
+    radial-gradient(circle at 15% 85%, rgb(140 70 220 / 0.35) 0%, transparent 35%),
+    linear-gradient(160deg, #1f0147 0%, #36066f 40%, #4b0f98 75%, #5a18b8 100%);
+}
+
+@utility bg-note-gradient {
+  background-image: linear-gradient(90deg, #f5ecfe 0%, #fbf8ff 100%);
+}
+
+@layer base {
+  body {
+    @apply bg-page text-text font-sans antialiased;
+  }
+
+  /* Angka rupiah rata kanan & lebar digit sama di tabel. */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+}
+
+/*
+ * Panah kecil pada <select> seperti di mockup. Ditulis di luar layer supaya
+ * padding kanan tidak tertimpa kelas px-* dari inputClass.
+ */
+select:not([multiple]) {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%236b6181' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.95rem center;
+  background-size: 0.6rem;
+  padding-right: 2.5rem;
+}
+
+/* Bilah gulir tipis di menu samping. */
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.15) transparent;
+}
